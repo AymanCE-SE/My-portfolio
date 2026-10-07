@@ -116,6 +116,7 @@ html[data-theme="light"] .project-title {
   margin: 0.7rem 0 1rem;
   overflow: hidden;
   -webkit-box-orient: vertical;
+  line-clamp: 3;
   -webkit-line-clamp: 3;
 }
 
