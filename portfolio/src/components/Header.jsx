@@ -1,7 +1,7 @@
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import { HiBarsArrowDown } from "react-icons/hi2";
+import { FaBars } from "react-icons/fa";
 import { FaMoon, FaSun } from "react-icons/fa";
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeContext";
@@ -13,7 +13,7 @@ export default function Header() {
 
   return (
     <Navbar className="navbar" expand="md" sticky="top">
-      <Container className="w-75 d-flex justify-content-between align-items-center">
+      <Container className="header-container d-flex justify-content-between align-items-center">
         <Navbar.Brand href="#home" className="me-5 ms-0">
           <div className="logo-container" aria-label="Ayman Samir Logo">
             <svg
@@ -74,7 +74,7 @@ export default function Header() {
             aria-controls="main-navbar-nav"
           >
             <span className="toggle-icon">
-              <HiBarsArrowDown />
+              <FaBars />
             </span>
           </Navbar.Toggle>
         </div>

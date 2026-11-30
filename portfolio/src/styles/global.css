@@ -10,6 +10,11 @@ html {
   scroll-behavior: smooth;
 }
 
+*:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
 /* ==================== DARK MODE (PROFESSIONAL TECH) ==================== */
 :root {
   /* Core Brand Colors */
@@ -93,6 +98,44 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: var(--transition-base);
+}
+
+html.scroll-reveal-enabled .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 650ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html.scroll-reveal-enabled .portfolio-grid .project-card-wrapper {
+  transform: translateY(36px) scale(0.97);
+  transition-duration: 700ms;
+}
+
+html.scroll-reveal-enabled .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.scroll-reveal-enabled .portfolio-grid .project-card-wrapper.is-visible {
+  transform: translateY(0) scale(1);
+}
+
+html.scroll-reveal-enabled .portfolio-grid .project-card-wrapper:nth-child(3n + 2) {
+  transition-delay: 90ms;
+}
+
+html.scroll-reveal-enabled .portfolio-grid .project-card-wrapper:nth-child(3n) {
+  transition-delay: 180ms;
+}
+
+@media (max-width: 1000px) and (min-width: 681px) {
+  html.scroll-reveal-enabled .portfolio-grid .project-card-wrapper {
+    transition-delay: 0ms;
+  }
+
+  html.scroll-reveal-enabled .portfolio-grid .project-card-wrapper:nth-child(even) {
+    transition-delay: 100ms;
+  }
 }
 
 /* ==================== TYPOGRAPHY ==================== */
@@ -517,5 +560,20 @@ html[data-theme="light"] .arrow-icon {
 
   .section-title {
     font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

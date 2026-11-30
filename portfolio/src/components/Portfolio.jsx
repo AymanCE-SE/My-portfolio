@@ -19,7 +19,6 @@ const projects = [
       "Added interactive galleries and lazy loading to keep media-heavy pages fast.",
     ],
     technologies: ["React", "Django", "JWT", "i18n"],
-    featured: true,
     github: "https://github.com/AymanCE-SE/pervasion",
     demo: "https://pervasion.vercel.app/",
     image: jumoohImg,
@@ -37,7 +36,6 @@ const projects = [
       "Secured API access with JWT authentication.",
     ],
     technologies: ["React", "Django REST", "PostgreSQL", "JWT"],
-    featured: true,
     github: "https://github.com/AymanCE-SE/Tanfeez-freelancePlatform",
     demo: "https://tanfeez-freelance-platform.vercel.app/",
     image: tanfeezImg,
@@ -125,7 +123,7 @@ const projects = [
 export default function Portfolio() {
   return (
     <>    
-      <section id="portfolio" className="portfolio-section">
+      <section id="portfolio" className="portfolio-section reveal-on-scroll">
         <div className="portfolio-header">
           <h2 className="section-title">My Projects</h2>
           <div className="title-underline"></div>

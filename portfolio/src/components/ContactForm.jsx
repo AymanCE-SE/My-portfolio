@@ -40,7 +40,7 @@ export default function ContactForm() {
 
   return (
     <>
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section reveal-on-scroll">
       <Container>
         <div className="contact-header">
           <h2 className="section-title">Get In Touch</h2>
@@ -125,12 +125,12 @@ export default function ContactForm() {
                 {isLoading ? 'Sending...' : 'Send Message'}
               </Button>
               {showSuccess && (
-                <Alert variant="success" className="mt-3 alert-custom">
+                <Alert variant="success" className="mt-3 alert-custom" role="status">
                   ✓ Your message has been sent successfully! I'll get back to you soon.
                 </Alert>
               )}
               {showError && (
-                <Alert variant="danger" className="mt-3 alert-custom">
+                <Alert variant="danger" className="mt-3 alert-custom" role="alert">
                   ✗ Something went wrong. Please try again later.
                 </Alert>
               )}

@@ -34,7 +34,7 @@ export default function About() {
 
   return (
     <>
-      <section id="about" className="about-section">
+      <section id="about" className="about-section reveal-on-scroll">
         <div className="about-container">
           <div className="about-header">
             <h2 className="section-title">About Me</h2>
@@ -51,19 +51,15 @@ export default function About() {
 
             <div className="about-text">
               <p className="about-summary">
-                Hi, I'm <span className="gradient-text">Ayman Samir</span>, a
-                passionate{" "}
-                <span className="highlight">Full Stack Web Developer</span> with
-                a strong foundation in modern web technologies.
+                I’m <span className="gradient-text">Ayman Samir</span>, a
+                full-stack developer focused on building practical products
+                with <span className="highlight">React and Django</span>.
               </p>
               <p className="about-detail">
-                Analytical Developer with a Bachelor’s in Engineering, applying
-                rigorous problem-solving to build scalable web architectures.
-                Specialized in Python (Django) and React/Redux Toolkit , with a
-                focus on database optimization and secure API design. Leverages
-                5 years of professional engineering experience to deliver
-                structured, high-quality code and effective project management
-                in cross-functional teams.
+                My engineering background and five years of professional
+                engineering experience shape a structured approach to
+                problem-solving. I focus on maintainable interfaces, reliable
+                APIs, and thoughtful database design.
               </p>
             </div>
           </div>

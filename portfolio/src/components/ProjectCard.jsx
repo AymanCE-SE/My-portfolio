@@ -1,16 +1,25 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { Card, Carousel, Modal } from "react-bootstrap";
 import { FaArrowRight, FaGithub, FaExternalLinkAlt, FaVideo } from "react-icons/fa";
 import '../styles/ProjectCard.css';
 
 export default function ProjectCard({ title, description, details = [], technologies, demo, github, video, image, images, featured, credentials }) {
   const [showDetails, setShowDetails] = useState(false);
+  const modalTitleId = useId();
   const projectImages = images?.length ? images : image ? [image] : [];
 
   return (
-    <article className={`project-card-wrapper ${featured ? "project-card-featured" : ""}`}>
+    <article className={`project-card-wrapper reveal-on-scroll ${featured ? "project-card-featured" : ""}`}>
       <Card className="project-card">
-        {image && <img src={image} alt={`${title} project preview`} className="project-img" />}
+        {image && (
+          <img
+            src={image}
+            alt={`${title} project preview`}
+            className="project-img"
+            loading={featured ? "eager" : "lazy"}
+            decoding="async"
+          />
+        )}
         <Card.Body className="project-card-body">
           {featured && <span className="featured-label">Featured project</span>}
           <Card.Title className="project-title">{title}</Card.Title>
@@ -29,43 +38,81 @@ export default function ProjectCard({ title, description, details = [], technolo
         </Card.Body>
       </Card>
 
-      <Modal show={showDetails} onHide={() => setShowDetails(false)} centered size="lg" contentClassName="project-modal">
-        <Modal.Header closeButton>
-          <div>
-            <span className="featured-label">{featured ? "Featured project" : "Project case study"}</span>
-            <Modal.Title>{title}</Modal.Title>
+      <Modal
+        show={showDetails}
+        onHide={() => setShowDetails(false)}
+        centered
+        scrollable
+        size="lg"
+        aria-labelledby={modalTitleId}
+        dialogClassName="project-modal-dialog"
+        contentClassName="project-modal"
+      >
+        <Modal.Header closeButton closeLabel="Close project details">
+          <div className="project-modal-heading">
+            <span className="project-modal-kicker">
+              {featured ? "Featured project" : "Project case study"}
+            </span>
+            <Modal.Title id={modalTitleId}>{title}</Modal.Title>
           </div>
         </Modal.Header>
         <Modal.Body>
           {projectImages.length > 0 && (
-            <Carousel className="project-carousel" interval={null} touch indicators={projectImages.length > 1} controls={projectImages.length > 1}>
+            <Carousel
+              className="project-carousel"
+              interval={null}
+              touch
+              indicators={projectImages.length > 1}
+              controls={projectImages.length > 1}
+              aria-label={`${title} screenshots`}
+            >
               {projectImages.map((projectImage, index) => (
                 <Carousel.Item key={index}>
-                  <img src={projectImage} alt={`${title} screenshot ${index + 1}`} />
+                  <img
+                    src={projectImage}
+                    alt={`${title} screenshot ${index + 1}`}
+                    decoding="async"
+                  />
                 </Carousel.Item>
               ))}
             </Carousel>
           )}
-          <p className="project-modal-description">{description}</p>
-          {details.length > 0 && (
-            <ul className="project-detail-list">
-              {details.map((detail) => <li key={detail}>{detail}</li>)}
+          <section className="project-modal-section" aria-labelledby={`${modalTitleId}-overview`}>
+            <h3 id={`${modalTitleId}-overview`} className="project-modal-section-title">
+              Overview
+            </h3>
+            <p className="project-modal-description">{description}</p>
+            <ul className="project-modal-technologies" aria-label={`Technologies used in ${title}`}>
+              {technologies.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
+          </section>
+          {details.length > 0 && (
+            <section className="project-modal-section" aria-labelledby={`${modalTitleId}-work`}>
+              <h3 id={`${modalTitleId}-work`} className="project-modal-section-title">
+                What I built
+              </h3>
+              <ul className="project-detail-list">
+                {details.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
+            </section>
           )}
 
-            {/* Test Accounts Section inside Modal */}
-            {credentials && credentials.length > 0 && (
-              <div className="project-credentials">
-                <h5>Test Accounts for Live Demo:</h5>
-                <ul>
-                  {credentials.map((cred, index) => (
-                    <li key={index}>
-                      <strong>{cred.role}:</strong> <span className="cred-email">{cred.email}</span> / <code>{cred.password}</code>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          {credentials && credentials.length > 0 && (
+            <section className="project-credentials" aria-labelledby={`${modalTitleId}-access`}>
+              <h3 id={`${modalTitleId}-access`} className="project-modal-section-title">
+                Demo access
+              </h3>
+              <ul>
+                {credentials.map((cred, index) => (
+                  <li key={index}>
+                    <strong>{cred.role}:</strong>{" "}
+                    <span className="cred-email">{cred.email}</span>
+                    <code>{cred.password}</code>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <div className="project-modal-links">
             {demo && <a href={demo} target="_blank" rel="noopener noreferrer" className="card-link"><FaExternalLinkAlt aria-hidden="true" /> Live site</a>}

@@ -1,62 +1,47 @@
-/* Portfolio component styles */
 .portfolio-section {
-  scroll-margin-top: 140px;
-  background: var(--surface-color);
+  scroll-margin-top: 100px;
   color: var(--text-color);
-  padding: 5rem 2rem;
-  margin: 3rem auto;
   max-width: 1200px;
-  border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-lg);
-  animation: none;
-  position: relative;
-  overflow: hidden;
-  transition: var(--transition-base);
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 2.5rem);
 }
 
-.portfolio-section::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: -10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: 0;
+.portfolio-header {
+  max-width: 680px;
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+
+.portfolio-header .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.portfolio-header .title-underline {
+  display: none;
+}
+
+.section-subtitle {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  justify-items: center;
-  position: relative;
-  z-index: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
-.portfolio-header {
-  text-align: center;
-  margin-bottom: 3rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* Responsive rules moved from global.css */
-@media (max-width: 1024px) {
+@media (max-width: 1000px) {
   .portfolio-grid {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-
-}
-
-@media (max-width: 480px) {
+@media (max-width: 680px) {
   .portfolio-grid {
     grid-template-columns: 1fr;
   }
