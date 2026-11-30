@@ -100,7 +100,12 @@ const projects = [
     technologies: ["Django", "PostgreSQL", "Bootstrap", "SMTP"],
     github: "https://github.com/AymanCE-SE/Django-CrowdFunding",
     video: "https://www.youtube.com/watch?v=eaqb832pXCo",
-    image: crowdfundingImg
+    demo: "https://django-crowd-funding.vercel.app/",
+    image: crowdfundingImg,
+    images: [
+          crowdfundingImg, 
+          ...Object.values(import.meta.glob('../assets/crowdfunding/crowd*.png', { eager: true })).map(m => m.default)
+        ]  ,
   },  {
     title: "FoodTrove UI Design",
     summary: "Responsive food-delivery interface translated from a custom Figma design.",
