@@ -116,7 +116,7 @@ export default function About() {
               <div className="timeline-content">
                 <h4>Experience</h4>
                 <p className="timeline-subtitle">
-                  Information Technology Institute (ITI) Internship
+                  Information Technology Institute (ITI) Full-Stack Web Development, python track.
                 </p>
                 <p className="timeline-year">Nov 2024 - May 2025</p>
               </div>
