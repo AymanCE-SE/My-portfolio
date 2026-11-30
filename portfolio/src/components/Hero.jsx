@@ -1,4 +1,4 @@
-import { FaArrowDown, FaArrowRight } from "react-icons/fa";
+import { FaArrowDown, FaArrowRight, FaDownload } from "react-icons/fa";
 import "../styles/Hero.css";
 
 export default function Hero() {
@@ -33,8 +33,17 @@ export default function Hero() {
             <a href="#contact" className="btn-secondary-custom">
               Let’s talk
             </a>
-            <a href="/Ayman-Samir-CV.pdf" className="hero-cv-link" download>
-              Download CV
+            <a
+              href="/Ayman-Samir-Backend-Developer-CV.pdf"
+              className="hero-cv-link"
+              aria-label="Download CV as PDF"
+              download
+            >
+              <span className="hero-cv-icon" aria-hidden="true">
+                <FaDownload />
+              </span>
+              <span>Download CV</span>
+              <span className="hero-cv-format" aria-hidden="true">PDF</span>
             </a>
           </div>
         </div>

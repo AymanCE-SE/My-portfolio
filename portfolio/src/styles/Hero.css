@@ -166,18 +166,55 @@ html.scroll-reveal-enabled .hero-scroll-cue {
 }
 
 .hero-cv-link {
-  margin-left: 0.35rem;
-  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: var(--radius-lg);
+  background: var(--surface-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-color);
   font-size: 0.9rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .hero-cv-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(44, 177, 255, 0.48);
+  background: var(--card-color);
   color: var(--text-color);
-  text-decoration-color: currentColor;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-cv-icon {
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: rgba(44, 177, 255, 0.12);
+  color: var(--secondary-color);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.hero-cv-link:hover .hero-cv-icon {
+  transform: translateY(2px);
+  background: rgba(44, 177, 255, 0.2);
+}
+
+.hero-cv-format {
+  padding: 0.15rem 0.35rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .hero-scroll-cue {

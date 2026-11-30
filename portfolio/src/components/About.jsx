@@ -118,7 +118,7 @@ export default function About() {
                 <p className="timeline-subtitle">
                   Information Technology Institute (ITI) Internship
                 </p>
-                <p className="timeline-year">2024 - 2025</p>
+                <p className="timeline-year">Nov 2024 - May 2025</p>
               </div>
             </div>
 

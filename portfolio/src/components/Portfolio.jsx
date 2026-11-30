@@ -29,7 +29,7 @@ const projects = [
     {
     title: "Tanfeez Freelancing Platform",
     summary: "Freelance marketplace with role-based dashboards and proposal workflows.",
-    description: "Built a full-stack application with Django REST, PostgreSQL, JWT authentication, distinct user roles, proposal management and AI model to help users.",
+    description: "Built a full-stack application with Django REST, PostgreSQL, JWT authentication, distinct user roles, proposal management and Gemini-powered AI chat assistant to help users.",
     details: [
       "Implemented role-based dashboards for marketplace users.",
       "Created proposal workflows backed by Django REST and PostgreSQL.",
@@ -43,7 +43,7 @@ const projects = [
           tanfeezImg, 
           ...Object.values(import.meta.glob('../assets/tanfeez/tanfeez*.png', { eager: true })).map(m => m.default)
         ]  ,
-        // Added demo credentials here:
+        // demo credentials here:
     credentials: [
       { role: "Freelancer", email: "freelancer@mail.com", password: "123654789" },
       { role: "Client", email: "client@mail.com", password: "123654789" }
@@ -69,7 +69,7 @@ const projects = [
         ]  ,
   },
   {
-    title: "FAMMS E-Commerce",
+    title: "FAMMS E-Commerce UI Demo",
     summary: "E-commerce storefront with product discovery, cart management, and inventory controls.",
     description: "Built product filtering, cart logic, and an admin workflow for managing inventory in a responsive React application.",
     details: [
